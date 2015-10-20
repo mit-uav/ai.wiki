@@ -1,0 +1,31 @@
+# Artificial Intelligence Wiki
+
+## Reinforcement Learning
+
+### States
+* UAV State
+  * position (x, y, z), orientation (yaw, pitch, roll), velocity (vx, vy, vz)
+* Roomba States (10 of these)
+  * position (x, y) and velocity (vx, vy)
+* Obstacle States (5 of these)
+  * position (x, y) and velocity (vx, vy)
+
+### Actions
+* move towards an (x, y, z) coordinate
+  * don't move to a Roomba and hold off on actions until arrival because there's a lot of uncertainty in the state and it more fine-grained behavior may be necessary
+  * however, moving towards specific Roombas is very intuitive, so it's well suited to the RL algorithm
+  * as a compromise, move a fraction of the way towards a Roomba
+  * in this way, the algorithm can adjust to changes in the state as it's moving towards its designated Roomba
+* give the UAV the ability to change it's decision; move towards Roombas as an autopilot efficiency thing
+* null actions to let the Roomba continue moving towards the chosen target; take advantage of its built up velocity
+
+### Rewards
+RL agents receive rewards upon the transition from one state to another. Rewards imply that the action that resulted in the rewarding transition was what was responsible for it. We need to consider how we deal with 10 Hz of rewards.
+
+* reward all Roomba movements in the direction of the center of the goal
+  * i.e. the component of motion in the direction of the vector from the Roomba to the midpoint of the goal line
+  * this could be positive or negative
+* positively reward clustered Roombas
+  * it's useful to cluster Roombas together because doing so allows the planning algorithm to quickly change the direction of motion for many Roombas within a (relatively) short period of time
+  * need to determine a metric of how clustered the Roomba configuration is
+    * score a cluster by summing the squared distances; compare to a configurable comparison score that determines whether or not a given cluster score deserves a positive or negative reward
