@@ -29,3 +29,6 @@ RL agents receive rewards upon the transition from one state to another. Rewards
   * it's useful to cluster Roombas together because doing so allows the planning algorithm to quickly change the direction of motion for many Roombas within a (relatively) short period of time
   * need to determine a metric of how clustered the Roomba configuration is
     * score a cluster by summing the squared distances; compare to a configurable comparison score that determines whether or not a given cluster score deserves a positive or negative reward
+
+Reward Function:
+* Considers x-y position, time, direction
