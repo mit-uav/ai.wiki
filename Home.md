@@ -32,3 +32,4 @@ RL agents receive rewards upon the transition from one state to another. Rewards
 
 Reward Function:
 * Considers x-y position, time, direction
+*((y+10)^2-(5-x)^2-(-5-x)^2) + (-1) ^((t/10)%2)*cos(direction) * some tuning factor
