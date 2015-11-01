@@ -34,6 +34,7 @@ Reward Function:
 *For individual roombas:
 * Considers x-y position, time, direction
 *((y+10)^2-(5-x)^2-(-5-x)^2) + (-1) ^((t/10)%2)*cos(direction) * some tuning factor
+*the direction/time reward function flips sign every ten seconds, and is maximized when roomba is aligned with positive y-axis and minimized when roomba is aligned with negative y-axis.
 
 *Possible reward functions based on overall state:
 * Clusters of roombas
