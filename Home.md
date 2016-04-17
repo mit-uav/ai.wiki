@@ -1,5 +1,26 @@
 # Artificial Intelligence Wiki
 
+## Heuristics (value of a state)
+* Given an x, y, and theta for a roomba, we want to compute the potential future value of that roomba, considering time until flip as well
+* If we can assign to each time-dependent state a value, we can make hypotheses of the form:
+  * If the UAV rotates this roomba, is the lifetime value of that roomba increased?
+  * At the current timestep, which roomba results in the largest increase in value?
+* Consider the following value assignment scheme, V(x,y,theta,t) where t is the time since last flip
+  * assume V is linearly separable into V(x,y) and V(theta)
+  * V(x,y,theta) is thus a linear combination of V(x,y) and V(theta)
+  * compute the time integral of V(x,y,theta)*Gamma(t) from 0 to t
+  * also compute the time integral of V(x,y,-theta)*Gamma(t) from t to 20
+    * the 20 second horizon is arbitrary; theoretically should be infinite
+  * the sum of those two integrals is the value of the roomba's state
+* V(x,y)
+  * See the expression in the rewards section
+  * ignore the time component
+* V(theta)
+  * = pi - |(theta1 + theta2)/2 - theta|
+  * where theta1 is the smallest angle such that the roomba will hit the left edge of the goal
+  * where theta2 is the largest angle " "
+
+
 ## Reinforcement Learning
 
 ### States
